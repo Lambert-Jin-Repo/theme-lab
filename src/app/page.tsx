@@ -1,6 +1,7 @@
 import { styles } from "@/data/styles";
 import StyleCard from "@/components/StyleCard";
 import Navbar from "@/components/Navbar";
+import FloatingPromptButton from "@/components/FloatingPromptButton";
 
 const categories = [
   "Design Systems",
@@ -46,6 +47,8 @@ export default function Home() {
           Built for quick reference — switch themes to preview each design style
         </div>
       </footer>
+
+      <FloatingPromptButton />
     </div>
   );
 }

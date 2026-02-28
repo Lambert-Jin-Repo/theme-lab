@@ -32,6 +32,33 @@
   --transition-theme: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ================================================================
+   LIGHT MODE — Default theme light variant
+   ================================================================ */
+
+[data-mode="light"]:not([data-theme]) {
+  --bg: #fafafa;
+  --bg-elevated: #ffffff;
+  --surface: #f5f5f5;
+  --border: #e5e5e5;
+  --border-subtle: #f0f0f0;
+  --text: #171717;
+  --text-muted: #737373;
+  --text-secondary: #525252;
+  --accent: #b8860b;
+  --accent-hover: #996515;
+  --accent-text: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: 1px solid #e5e5e5;
+  --card-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  --card-hover-shadow: 0 12px 36px rgba(0,0,0,0.1);
+}
+
+[data-mode="light"]:not([data-theme]) .site-nav {
+  background: rgba(250, 250, 250, 0.85);
+  border-bottom-color: #e5e5e5;
+}
+
 * {
   transition:
     background-color var(--transition-theme),
@@ -953,4 +980,73 @@ body {
 
 [data-theme="bento-grid"] .section-heading::before {
   background: #171717;
+}
+
+/* ================================================================
+   MODE TOGGLE BUTTON
+   ================================================================ */
+
+.mode-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-left: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.mode-toggle:hover {
+  color: var(--text);
+  background: color-mix(in oklch, var(--text) 8%, transparent);
+  border-color: var(--text-muted);
+}
+
+.mode-toggle-icon {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.mode-toggle:hover .mode-toggle-icon {
+  transform: rotate(30deg);
+}
+
+/* ================================================================
+   FLOATING PROMPT BUTTON (FAB)
+   ================================================================ */
+
+.fab-prompt {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  cursor: pointer;
+  animation: fabIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fab-prompt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+
+@keyframes fabIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
