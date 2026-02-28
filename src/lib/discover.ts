@@ -120,7 +120,7 @@ export async function discoverNewStyles(
         { role: "system", content: SYSTEM_PROMPT },
         { role: "user", content: USER_PROMPT },
       ],
-      max_completion_tokens: 4096,
+      max_completion_tokens: 2048,
       temperature: 0.7,
     }),
   });
@@ -132,7 +132,16 @@ export async function discoverNewStyles(
     );
   }
 
-  const data = (await response.json()) as MiniMaxResponse;
+  const data = (await response.json()) as MiniMaxResponse & {
+    base_resp?: { status_code: number; status_msg: string };
+  };
+
+  // Check for MiniMax-specific error codes (e.g., insufficient balance)
+  if (data.base_resp && data.base_resp.status_code !== 0) {
+    throw new Error(
+      `MiniMax API error (${data.base_resp.status_code}): ${data.base_resp.status_msg}`,
+    );
+  }
 
   const rawContent = data?.choices?.[0]?.message?.content;
   if (!rawContent) {
