@@ -21,8 +21,7 @@ export default function StyleCard({ style }: StyleCardProps) {
             src={style.image}
             alt={style.name}
             fill
-            className="object-cover"
-            unoptimized
+            className="object-cover object-top"
           />
         </div>
 
