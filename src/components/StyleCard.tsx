@@ -3,37 +3,38 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { DesignStyle } from "@/data/styles";
+import { useTheme } from "./ThemeProvider";
 import PromptModal from "./PromptModal";
 
-type StyleCardProps = {
-  style: DesignStyle;
-};
-
-export default function StyleCard({ style }: StyleCardProps) {
+export default function StyleCard({ style }: { style: DesignStyle }) {
   const [showPrompt, setShowPrompt] = useState(false);
+  const { theme } = useTheme();
+
+  const isActive = theme === style.id;
 
   return (
     <>
-      <div className="group rounded-xl border border-gray-200 bg-gray-50 shadow-sm overflow-hidden transition-all duration-200 hover:shadow-lg hover:scale-[1.02] dark:bg-gray-800 dark:border-gray-700">
-        {/* Image section — 4:3 aspect ratio */}
-        <div className="relative aspect-[4/3]">
+      <div
+        id={`card-${style.id}`}
+        className={`style-card ${isActive ? "is-active-theme" : ""}`}
+      >
+        <div className="card-image">
           <Image
             src={style.image}
             alt={style.name}
             fill
-            className="object-cover object-top"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
         </div>
 
-        {/* Text section */}
-        <div className="p-4">
-          <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">{style.name}</h3>
-          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{style.tagline}</p>
+        <div className="card-body">
+          <h3 className="card-name">{style.name}</h3>
+          <p className="card-tagline">{style.tagline}</p>
 
-          <div className="mt-3 flex items-center gap-3">
+          <div className="card-actions">
             <button
               onClick={() => setShowPrompt(true)}
-              className="rounded-lg bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-700 transition-colors cursor-pointer dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300"
+              className="btn-prompt"
             >
               Show Prompt
             </button>
@@ -42,9 +43,9 @@ export default function StyleCard({ style }: StyleCardProps) {
               href={style.referenceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-gray-400 hover:text-gray-600 transition-colors dark:text-gray-500 dark:hover:text-gray-300"
+              className="card-ref-link"
             >
-              Reference &rarr;
+              Reference →
             </a>
           </div>
         </div>

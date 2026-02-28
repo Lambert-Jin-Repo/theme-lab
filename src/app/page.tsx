@@ -1,38 +1,38 @@
 import { styles } from "@/data/styles";
 import StyleCard from "@/components/StyleCard";
+import Navbar from "@/components/Navbar";
 
-const categories = ["Design Systems", "Visual Paradigms", "Modern CSS"] as const;
+const categories = [
+  "Design Systems",
+  "Visual Paradigms",
+  "Modern CSS",
+] as const;
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
-      {/* Header */}
-      <header className="py-20 text-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">
-            Frontend Design Gallery
+    <div className="page-wrapper">
+      <Navbar />
+
+      <header className="page-header">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="page-title">
+            Frontend <span className="accent">Design</span> Gallery
           </h1>
-          <p className="mt-4 text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
-            Browse modern design styles and get AI prompts to generate them
+          <p className="page-subtitle">
+            Explore modern design systems, visual paradigms, and CSS features.
+            Switch themes from the nav to see each style in action.
           </p>
         </div>
       </header>
 
-      {/* Category Sections */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         {categories.map((category) => {
-          const categoryStyles = styles.filter(
-            (s) => s.category === category,
-          );
-
+          const items = styles.filter((s) => s.category === category);
           return (
-            <section key={category} className="mt-16 first:mt-0">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                {category}
-              </h2>
-
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {categoryStyles.map((style) => (
+            <section key={category} className="mt-14 first:mt-0">
+              <h2 className="section-heading">{category}</h2>
+              <div className="card-grid">
+                {items.map((style) => (
                   <StyleCard key={style.id} style={style} />
                 ))}
               </div>
@@ -41,9 +41,10 @@ export default function Home() {
         })}
       </main>
 
-      {/* Footer */}
-      <footer className="py-8 text-center text-sm text-gray-400 dark:text-gray-500">
-        Built for quick reference
+      <footer className="page-footer">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          Built for quick reference — switch themes to preview each design style
+        </div>
       </footer>
     </div>
   );

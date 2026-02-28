@@ -2,25 +2,21 @@
 
 import { useEffect, useState } from "react";
 
-type PromptModalProps = {
+type Props = {
   styleName: string;
   prompt: string;
   onClose: () => void;
 };
 
-export default function PromptModal({
-  styleName,
-  prompt,
-  onClose,
-}: PromptModalProps) {
+export default function PromptModal({ styleName, prompt, onClose }: Props) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    function handleKeyDown(e: KeyboardEvent) {
+    function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
   async function handleCopy() {
@@ -30,40 +26,24 @@ export default function PromptModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-2xl rounded-xl bg-white p-6 shadow-2xl dark:bg-gray-800"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 transition-colors text-xl leading-none cursor-pointer dark:text-gray-500 dark:hover:text-gray-300"
-          aria-label="Close"
-        >
-          &times;
-        </button>
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <h2 className="modal-title">{styleName}</h2>
+          <button onClick={onClose} className="modal-close" aria-label="Close">
+            ×
+          </button>
+        </div>
 
-        {/* Heading */}
-        <h2 className="text-xl font-bold text-gray-900 mb-4 pr-8 dark:text-gray-100">
-          {styleName}
-        </h2>
+        <div className="modal-body">
+          <pre className="modal-pre">{prompt}</pre>
+        </div>
 
-        {/* Prompt text */}
-        <pre className="max-h-80 overflow-y-auto whitespace-pre-wrap break-words rounded-lg bg-gray-100 p-4 text-sm font-mono text-gray-800 dark:bg-gray-900 dark:text-gray-200">
-          {prompt}
-        </pre>
-
-        {/* Copy button */}
-        <button
-          onClick={handleCopy}
-          className="mt-4 rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700 transition-colors cursor-pointer dark:bg-gray-100 dark:text-gray-900 dark:hover:bg-gray-300"
-        >
-          {copied ? "Copied!" : "Copy"}
-        </button>
+        <div className="modal-footer">
+          <button onClick={handleCopy} className="btn-copy">
+            {copied ? "Copied!" : "Copy Prompt"}
+          </button>
+        </div>
       </div>
     </div>
   );
