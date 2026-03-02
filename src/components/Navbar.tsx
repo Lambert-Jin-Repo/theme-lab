@@ -188,9 +188,13 @@ export default function Navbar() {
   );
 
   // Close mobile menu on theme change
+  const prevTheme = useRef(theme);
   useEffect(() => {
-    setMobileOpen(false);
-    setOpenIndex(null);
+    if (prevTheme.current !== theme) {
+      setMobileOpen(false);
+      setOpenIndex(null);
+      prevTheme.current = theme;
+    }
   }, [theme]);
 
   return (

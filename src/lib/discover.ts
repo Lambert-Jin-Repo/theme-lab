@@ -63,7 +63,7 @@ function nameToId(name: string): string {
  */
 function extractJson(raw: string): string {
   // Strip markdown code fences first
-  let cleaned = raw.replace(/```json\s*/g, "").replace(/```\s*/g, "");
+  const cleaned = raw.replace(/```json\s*/g, "").replace(/```\s*/g, "");
 
   // Find the JSON array
   const arrayMatch = cleaned.match(/\[[\s\S]*\]/);

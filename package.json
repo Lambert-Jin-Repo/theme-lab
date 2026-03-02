@@ -1,6 +1,7 @@
 {
-  "name": "design-gallery",
-  "version": "0.1.0",
+  "name": "theme-lab",
+  "version": "1.0.0",
+  "description": "An interactive gallery of modern frontend design styles with live theme switching",
   "private": true,
   "scripts": {
     "dev": "next dev",

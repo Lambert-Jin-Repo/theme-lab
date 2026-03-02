@@ -11,7 +11,9 @@ type Props = {
 export default function PromptModal({ styleName, prompt, onClose }: Props) {
   const [copied, setCopied] = useState(false);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
