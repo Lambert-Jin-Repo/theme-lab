@@ -3,7 +3,7 @@
  * To add a new theme: add one entry here + create its CSS file.
  */
 export const THEME_REGISTRY = {
-  default: { label: "Default", naturalMode: "dark" as const },
+  default: { label: "Default", naturalMode: "light" as const },
   glassmorphism: { label: "Glassmorphism", naturalMode: "dark" as const },
   neumorphism: { label: "Neumorphism", naturalMode: "light" as const },
   neubrutalism: { label: "Neubrutalism", naturalMode: "light" as const },
@@ -37,5 +37,5 @@ export const naturalMode: Record<Theme, Mode> = Object.fromEntries(
 
 /** Set of style IDs that have a live CSS theme (all except "default"). */
 export const themeIds = new Set<Theme>(
-  (Object.keys(THEME_REGISTRY) as Theme[]).filter((k) => k !== "default"),
+  (Object.keys(THEME_REGISTRY) as Theme[]).filter((k) => k !== DEFAULT_THEME),
 );
