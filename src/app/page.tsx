@@ -44,7 +44,7 @@ export default function Home() {
 
       <footer className="page-footer">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          Built for quick reference — switch themes to preview each design style
+          Designed & built by Jin
         </div>
       </footer>
 
