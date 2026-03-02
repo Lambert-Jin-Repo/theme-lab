@@ -6,6 +6,7 @@ import { styles } from "@/data/styles";
 import { type Theme, themeLabels, themeIds, DEFAULT_THEME } from "@/data/theme-registry";
 import { CATEGORIES } from "@/data/categories";
 import { ChevronIcon, CheckIcon, ArrowIcon } from "./icons";
+import { cardElementId, isTheme } from "@/lib/utils";
 import ModeToggle from "./ModeToggle";
 
 type NavEntry = { id: string; name: string; isTheme: boolean };
@@ -60,9 +61,9 @@ function Dropdown({
 
   function handleSelect(entry: NavEntry) {
     if (entry.isTheme) {
-      setTheme(entry.id as Theme);
+      if (isTheme(entry.id)) setTheme(entry.id);
     } else {
-      const el = document.getElementById(`card-${entry.id}`);
+      const el = document.getElementById(cardElementId(entry.id));
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     onToggle();
