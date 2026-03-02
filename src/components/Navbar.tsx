@@ -5,7 +5,8 @@ import { useTheme } from "./ThemeProvider";
 import { styles } from "@/data/styles";
 import { type Theme, themeLabels, themeIds, DEFAULT_THEME } from "@/data/theme-registry";
 import { CATEGORIES } from "@/data/categories";
-import { ChevronIcon, CheckIcon, ArrowIcon, SunIcon, MoonIcon } from "./icons";
+import { ChevronIcon, CheckIcon, ArrowIcon } from "./icons";
+import ModeToggle from "./ModeToggle";
 
 type NavEntry = { id: string; name: string; isTheme: boolean };
 type NavGroup = { label: string; items: NavEntry[] };
@@ -100,25 +101,6 @@ function Dropdown({
         </div>
       )}
     </div>
-  );
-}
-
-function ModeToggle() {
-  const { mode, toggleMode } = useTheme();
-
-  return (
-    <button
-      onClick={toggleMode}
-      className="mode-toggle"
-      aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-      title={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-    >
-      {mode === "dark" ? (
-        <SunIcon />
-      ) : (
-        <MoonIcon />
-      )}
-    </button>
   );
 }
 
