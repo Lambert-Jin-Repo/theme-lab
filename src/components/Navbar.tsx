@@ -4,13 +4,13 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { useTheme, type Theme } from "./ThemeProvider";
 import { styles } from "@/data/styles";
 import { themeLabels, themeIds } from "@/data/themes";
+import { CATEGORIES } from "@/data/categories";
 
 type NavEntry = { id: string; name: string; isTheme: boolean };
 type NavGroup = { label: string; items: NavEntry[] };
 
 /** Derive nav groups from styles data so they stay in sync automatically. */
-const categories = ["Design Systems", "Visual Paradigms", "Modern CSS"] as const;
-const nav: NavGroup[] = categories.map((cat) => ({
+const nav: NavGroup[] = CATEGORIES.map((cat) => ({
   label: cat,
   items: styles
     .filter((s) => s.category === cat)
