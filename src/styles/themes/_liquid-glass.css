@@ -1,0 +1,105 @@
+/* ================================================================
+   THEME: LIQUID GLASS
+   ================================================================ */
+
+[data-theme="liquid-glass"] {
+  --bg: #1c1c1e;
+  --bg-elevated: rgba(255,255,255,0.06);
+  --surface: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.1);
+  --border-subtle: rgba(255,255,255,0.05);
+  --text: #f5f5f7;
+  --text-muted: rgba(255,255,255,0.45);
+  --text-secondary: rgba(255,255,255,0.7);
+  --accent: #0a84ff;
+  --accent-hover: #0070e0;
+  --accent-text: #ffffff;
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: 1px solid rgba(255,255,255,0.1);
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --card-hover-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  --card-radius: 22px;
+  --card-backdrop: blur(24px) saturate(1.5);
+}
+
+[data-theme="liquid-glass"] .page-wrapper {
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(10, 132, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(48, 209, 88, 0.1) 0%, transparent 50%),
+    #1c1c1e;
+}
+
+[data-theme="liquid-glass"] .site-nav {
+  background: rgba(28, 28, 30, 0.6);
+  border-bottom-color: rgba(255,255,255,0.06);
+}
+
+[data-theme="liquid-glass"] .nav-dropdown {
+  background: rgba(40, 40, 42, 0.95);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-color: rgba(255,255,255,0.12);
+}
+[data-theme="liquid-glass"] .nav-dropdown-item { color: rgba(255,255,255,0.75); }
+[data-theme="liquid-glass"] .nav-dropdown-item:hover { color: #f5f5f7; background: rgba(10, 132, 255, 0.2); }
+[data-theme="liquid-glass"] .nav-dropdown-item.active { color: #0a84ff; background: rgba(10, 132, 255, 0.12); }
+
+[data-theme="liquid-glass"][data-mode="light"] .nav-dropdown {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-color: rgba(0,0,0,0.1);
+}
+[data-theme="liquid-glass"][data-mode="light"] .nav-dropdown-item { color: rgba(29,29,31,0.75); }
+[data-theme="liquid-glass"][data-mode="light"] .nav-dropdown-item:hover { color: #1d1d1f; background: rgba(0, 122, 255, 0.1); }
+[data-theme="liquid-glass"][data-mode="light"] .nav-dropdown-item.active { color: #007aff; background: rgba(0, 122, 255, 0.08); }
+
+[data-theme="liquid-glass"] .section-heading::before {
+  background: linear-gradient(180deg, #0a84ff, #30d158);
+}
+
+[data-theme="liquid-glass"] .btn-prompt {
+  border-radius: 14px;
+  background: rgba(10, 132, 255, 0.9);
+}
+
+/* ── Liquid Glass Light Mode ─────────────────────────────────── */
+
+[data-theme="liquid-glass"][data-mode="light"] {
+  --bg: #f5f5f7;
+  --bg-elevated: rgba(255,255,255,0.7);
+  --surface: rgba(255,255,255,0.5);
+  --border: rgba(0,0,0,0.08);
+  --border-subtle: rgba(0,0,0,0.04);
+  --text: #1d1d1f;
+  --text-muted: rgba(29,29,31,0.45);
+  --text-secondary: rgba(29,29,31,0.7);
+  --accent: #007aff;
+  --accent-hover: #0064d6;
+  --accent-text: #ffffff;
+  --card-bg: rgba(255,255,255,0.55);
+  --card-border: 1px solid rgba(0,0,0,0.08);
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --card-hover-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  --card-backdrop: blur(24px) saturate(1.5);
+}
+
+[data-theme="liquid-glass"][data-mode="light"] .page-wrapper {
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(0, 122, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(48, 209, 88, 0.06) 0%, transparent 50%),
+    #f5f5f7;
+}
+
+[data-theme="liquid-glass"][data-mode="light"] .site-nav {
+  background: rgba(245, 245, 247, 0.6);
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="liquid-glass"][data-mode="light"] .section-heading::before {
+  background: linear-gradient(180deg, #007aff, #34c759);
+}
+
+[data-theme="liquid-glass"][data-mode="light"] .btn-prompt {
+  background: rgba(0, 122, 255, 0.9);
+}

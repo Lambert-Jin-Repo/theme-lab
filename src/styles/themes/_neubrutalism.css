@@ -1,0 +1,149 @@
+/* ================================================================
+   THEME: NEUBRUTALISM
+   ================================================================ */
+
+[data-theme="neubrutalism"] {
+  --bg: #fffdf7;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --border: #1a1a1a;
+  --border-subtle: #e5e5e5;
+  --text: #1a1a1a;
+  --text-muted: #525252;
+  --text-secondary: #404040;
+  --accent: #ff6b9d;
+  --accent-hover: #ff4785;
+  --accent-text: #1a1a1a;
+  --card-bg: #ffffff;
+  --card-border: 3px solid #1a1a1a;
+  --card-shadow: 5px 5px 0 #1a1a1a;
+  --card-hover-shadow: 8px 8px 0 #1a1a1a;
+  --card-radius: 4px;
+  --card-backdrop: none;
+}
+
+[data-theme="neubrutalism"] .page-wrapper {
+  background: #fffdf7;
+}
+
+[data-theme="neubrutalism"] .site-nav {
+  background: #ffe66d;
+  border-bottom: 3px solid #1a1a1a;
+  backdrop-filter: none;
+}
+
+[data-theme="neubrutalism"] .nav-theme-badge {
+  background: #1a1a1a;
+  color: #ffe66d;
+  border-radius: 2px;
+}
+
+[data-theme="neubrutalism"] .nav-dropdown {
+  border: 3px solid #1a1a1a;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #1a1a1a;
+  background: #ffffff;
+}
+
+[data-theme="neubrutalism"] .nav-dropdown-item { color: #404040; }
+[data-theme="neubrutalism"] .nav-dropdown-item:hover {
+  background: #ffe66d;
+  color: #1a1a1a;
+}
+[data-theme="neubrutalism"] .nav-dropdown-item.active { color: #ff6b9d; }
+
+[data-theme="neubrutalism"] .page-title {
+  font-family: var(--font-mono), monospace;
+}
+
+[data-theme="neubrutalism"] .section-heading {
+  font-family: var(--font-mono), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="neubrutalism"] .section-heading::before {
+  width: 4px;
+  border-radius: 0;
+  background: #1a1a1a;
+}
+
+[data-theme="neubrutalism"] .card-name {
+  font-family: var(--font-mono), monospace;
+}
+
+[data-theme="neubrutalism"] .style-card:hover {
+  transform: translate(-3px, -3px);
+}
+
+[data-theme="neubrutalism"] .style-card:nth-child(1) { background: #ff6b9d; }
+[data-theme="neubrutalism"] .style-card:nth-child(2) { background: #ffe66d; }
+[data-theme="neubrutalism"] .style-card:nth-child(3) { background: #4ecdc4; }
+[data-theme="neubrutalism"] .style-card:nth-child(4) { background: #a8e6cf; }
+[data-theme="neubrutalism"] .style-card:nth-child(5) { background: #dda0dd; }
+[data-theme="neubrutalism"] .style-card:nth-child(6) { background: #ffd93d; }
+[data-theme="neubrutalism"] .style-card:nth-child(7) { background: #ff6b6b; }
+
+[data-theme="neubrutalism"] .btn-prompt {
+  border: 2px solid #1a1a1a;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  border-radius: 2px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-family: var(--font-mono), monospace;
+}
+
+[data-theme="neubrutalism"] .btn-prompt:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #1a1a1a;
+  background: #ffffff;
+}
+
+[data-theme="neubrutalism"] .modal-card {
+  border: 3px solid #1a1a1a;
+  border-radius: 4px;
+  box-shadow: 8px 8px 0 #1a1a1a;
+}
+
+[data-theme="neubrutalism"] .page-footer {
+  border-top: 3px solid #1a1a1a;
+}
+
+/* ── Neubrutalism Dark Mode ──────────────────────────────────── */
+
+[data-theme="neubrutalism"][data-mode="dark"] {
+  --bg: #1a1a1a;
+  --bg-elevated: #2a2a2a;
+  --surface: #2a2a2a;
+  --border: #fafafa;
+  --border-subtle: #333333;
+  --text: #fafafa;
+  --text-muted: #a3a3a3;
+  --text-secondary: #d4d4d4;
+  --accent: #ff6b9d;
+  --accent-hover: #ff4785;
+  --accent-text: #1a1a1a;
+  --card-bg: #2a2a2a;
+  --card-border: 3px solid #fafafa;
+  --card-shadow: 5px 5px 0 #fafafa;
+  --card-hover-shadow: 8px 8px 0 #fafafa;
+}
+
+[data-theme="neubrutalism"][data-mode="dark"] .page-wrapper { background: #1a1a1a; }
+[data-theme="neubrutalism"][data-mode="dark"] .site-nav { background: #b8860b; border-bottom-color: #fafafa; }
+[data-theme="neubrutalism"][data-mode="dark"] .nav-theme-badge { background: #fafafa; color: #1a1a1a; }
+[data-theme="neubrutalism"][data-mode="dark"] .nav-dropdown { border-color: #fafafa; box-shadow: 5px 5px 0 #fafafa; background: #2a2a2a; }
+[data-theme="neubrutalism"][data-mode="dark"] .nav-dropdown-item { color: #d4d4d4; }
+[data-theme="neubrutalism"][data-mode="dark"] .nav-dropdown-item:hover { background: #b8860b; color: #1a1a1a; }
+[data-theme="neubrutalism"][data-mode="dark"] .nav-dropdown-item.active { color: #ff6b9d; }
+[data-theme="neubrutalism"][data-mode="dark"] .btn-prompt { border-color: #fafafa; box-shadow: 3px 3px 0 #fafafa; background: #2a2a2a; color: #fafafa; }
+[data-theme="neubrutalism"][data-mode="dark"] .btn-prompt:hover { box-shadow: 4px 4px 0 #fafafa; background: #2a2a2a; }
+[data-theme="neubrutalism"][data-mode="dark"] .modal-card { border-color: #fafafa; box-shadow: 8px 8px 0 #fafafa; }
+[data-theme="neubrutalism"][data-mode="dark"] .page-footer { border-top-color: #fafafa; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(1) { background: #8b1a4a; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(2) { background: #8b7a1a; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(3) { background: #1a7a6f; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(4) { background: #3a6b4f; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(5) { background: #6b3a6b; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(6) { background: #8b6b1a; }
+[data-theme="neubrutalism"][data-mode="dark"] .style-card:nth-child(7) { background: #8b2a2a; }
