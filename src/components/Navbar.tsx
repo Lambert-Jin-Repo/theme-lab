@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { useTheme, type Theme } from "./ThemeProvider";
+import { useTheme } from "./ThemeProvider";
 import { styles } from "@/data/styles";
-import { themeLabels, themeIds } from "@/data/themes";
+import { type Theme, themeLabels, themeIds, DEFAULT_THEME } from "@/data/theme-registry";
 import { CATEGORIES } from "@/data/categories";
 
 type NavEntry = { id: string; name: string; isTheme: boolean };
@@ -17,7 +17,7 @@ const nav: NavGroup[] = CATEGORIES.map((cat) => ({
     .map((s) => ({
       id: s.id,
       name: s.name,
-      isTheme: themeIds.has(s.id),
+      isTheme: themeIds.has(s.id as Theme),
     })),
 }));
 
@@ -204,7 +204,7 @@ export default function Navbar() {
         <div className="nav-logo">
           <span className="nav-logo-mark">&#9670;</span>
           <span className="nav-logo-text">Design Gallery</span>
-          {theme !== "default" && (
+          {theme !== DEFAULT_THEME && (
             <span className="nav-theme-badge">{themeLabels[theme]}</span>
           )}
         </div>
@@ -234,9 +234,9 @@ export default function Navbar() {
 
           <ModeToggle />
 
-          {theme !== "default" && (
+          {theme !== DEFAULT_THEME && (
             <button
-              onClick={() => setTheme("default")}
+              onClick={() => setTheme(DEFAULT_THEME)}
               className="nav-reset"
             >
               Reset

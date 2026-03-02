@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useTheme } from "./ThemeProvider";
 import { styles } from "@/data/styles";
-import { themeLabels } from "@/data/themes";
+import { themeLabels, DEFAULT_THEME } from "@/data/theme-registry";
 import PromptModal from "./PromptModal";
 
 export default function FloatingPromptButton() {
   const { theme } = useTheme();
   const [showPrompt, setShowPrompt] = useState(false);
 
-  if (theme === "default") return null;
+  if (theme === DEFAULT_THEME) return null;
 
   const activeStyle = styles.find((s) => s.id === theme);
   if (!activeStyle) return null;

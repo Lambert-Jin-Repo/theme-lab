@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { DesignStyle } from "@/data/styles";
-import { useTheme, type Theme } from "./ThemeProvider";
-import { themeIds } from "@/data/themes";
+import { useTheme } from "./ThemeProvider";
+import { type Theme, themeIds } from "@/data/theme-registry";
 import PromptModal from "./PromptModal";
 
 export default function StyleCard({ style }: { style: DesignStyle }) {
@@ -12,7 +12,7 @@ export default function StyleCard({ style }: { style: DesignStyle }) {
   const { theme, setTheme } = useTheme();
 
   const isActive = theme === style.id;
-  const canSwitch = themeIds.has(style.id);
+  const canSwitch = themeIds.has(style.id as Theme);
 
   function handleCardClick(e: React.MouseEvent) {
     if (!canSwitch) return;

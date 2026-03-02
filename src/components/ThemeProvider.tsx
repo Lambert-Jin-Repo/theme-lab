@@ -1,35 +1,14 @@
 "use client";
 
 import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import {
+  type Theme,
+  type Mode,
+  DEFAULT_THEME,
+  naturalMode,
+} from "@/data/theme-registry";
 
-export type Theme =
-  | "default"
-  | "glassmorphism"
-  | "neumorphism"
-  | "neubrutalism"
-  | "m3-expressive"
-  | "liquid-glass"
-  | "fluent-2"
-  | "bento-grid"
-  | "accessibility-first"
-  | "headless-components"
-  | "aurora-gradients";
-
-export type Mode = "dark" | "light";
-
-const naturalMode: Record<Theme, Mode> = {
-  default: "light",
-  glassmorphism: "dark",
-  "liquid-glass": "dark",
-  neumorphism: "light",
-  neubrutalism: "light",
-  "m3-expressive": "light",
-  "fluent-2": "light",
-  "bento-grid": "light",
-  "accessibility-first": "light",
-  "headless-components": "light",
-  "aurora-gradients": "dark",
-};
+export type { Theme, Mode };
 
 type ThemeCtx = {
   theme: Theme;
@@ -40,9 +19,9 @@ type ThemeCtx = {
 };
 
 const ThemeContext = createContext<ThemeCtx>({
-  theme: "default",
+  theme: DEFAULT_THEME,
   setTheme: () => {},
-  mode: "light",
+  mode: naturalMode[DEFAULT_THEME],
   setMode: () => {},
   toggleMode: () => {},
 });
@@ -50,8 +29,8 @@ const ThemeContext = createContext<ThemeCtx>({
 export const useTheme = () => useContext(ThemeContext);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("default");
-  const [mode, setMode] = useState<Mode>("light");
+  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
+  const [mode, setMode] = useState<Mode>(naturalMode[DEFAULT_THEME]);
 
   function setTheme(t: Theme) {
     setThemeState(t);
@@ -63,7 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }
 
   useEffect(() => {
-    if (theme === "default") {
+    if (theme === DEFAULT_THEME) {
       document.documentElement.removeAttribute("data-theme");
     } else {
       document.documentElement.setAttribute("data-theme", theme);
