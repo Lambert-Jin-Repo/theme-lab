@@ -693,6 +693,14 @@ body {
   box-shadow: 0 0 0 1px var(--accent), var(--card-shadow);
 }
 
+.style-card-clickable {
+  cursor: pointer;
+}
+
+.style-card-clickable:active:not(.is-active-theme) {
+  transform: scale(0.98);
+}
+
 .card-image {
   position: relative;
   aspect-ratio: 16 / 10;

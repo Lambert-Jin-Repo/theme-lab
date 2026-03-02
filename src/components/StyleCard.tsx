@@ -3,20 +3,34 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { DesignStyle } from "@/data/styles";
-import { useTheme } from "./ThemeProvider";
+import { useTheme, type Theme } from "./ThemeProvider";
+import { themeIds } from "@/data/themes";
 import PromptModal from "./PromptModal";
 
 export default function StyleCard({ style }: { style: DesignStyle }) {
   const [showPrompt, setShowPrompt] = useState(false);
-  const { theme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   const isActive = theme === style.id;
+  const canSwitch = themeIds.has(style.id);
+
+  function handleCardClick(e: React.MouseEvent) {
+    if (!canSwitch) return;
+    // Don't switch if clicking a button or link
+    const target = e.target as HTMLElement;
+    if (target.closest("button") || target.closest("a")) return;
+    setTheme(style.id as Theme);
+  }
 
   return (
     <>
       <div
         id={`card-${style.id}`}
-        className={`style-card ${isActive ? "is-active-theme" : ""}`}
+        className={`style-card ${isActive ? "is-active-theme" : ""} ${canSwitch ? "style-card-clickable" : ""}`}
+        onClick={handleCardClick}
+        role={canSwitch ? "button" : undefined}
+        tabIndex={canSwitch ? 0 : undefined}
+        onKeyDown={canSwitch ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTheme(style.id as Theme); } } : undefined}
       >
         <div className="card-image">
           <Image
