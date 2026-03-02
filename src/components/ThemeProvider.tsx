@@ -10,12 +10,15 @@ export type Theme =
   | "m3-expressive"
   | "liquid-glass"
   | "fluent-2"
-  | "bento-grid";
+  | "bento-grid"
+  | "accessibility-first"
+  | "headless-components"
+  | "aurora-gradients";
 
 export type Mode = "dark" | "light";
 
 const naturalMode: Record<Theme, Mode> = {
-  default: "dark",
+  default: "light",
   glassmorphism: "dark",
   "liquid-glass": "dark",
   neumorphism: "light",
@@ -23,6 +26,9 @@ const naturalMode: Record<Theme, Mode> = {
   "m3-expressive": "light",
   "fluent-2": "light",
   "bento-grid": "light",
+  "accessibility-first": "light",
+  "headless-components": "light",
+  "aurora-gradients": "dark",
 };
 
 type ThemeCtx = {
@@ -36,7 +42,7 @@ type ThemeCtx = {
 const ThemeContext = createContext<ThemeCtx>({
   theme: "default",
   setTheme: () => {},
-  mode: "dark",
+  mode: "light",
   setMode: () => {},
   toggleMode: () => {},
 });
@@ -45,7 +51,7 @@ export const useTheme = () => useContext(ThemeContext);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("default");
-  const [mode, setMode] = useState<Mode>("dark");
+  const [mode, setMode] = useState<Mode>("light");
 
   function setTheme(t: Theme) {
     setThemeState(t);

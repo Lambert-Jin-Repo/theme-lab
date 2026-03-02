@@ -150,4 +150,37 @@ export const styles: DesignStyle[] = [
     referenceUrl:
       "https://developer.mozilla.org/en-US/docs/Web/CSS/:has",
   },
+  {
+    id: "aurora-gradients",
+    name: "Aurora Gradients / Mesh Gradients",
+    category: "Visual Paradigms",
+    tagline:
+      "Soft, ethereal, multi-color gradients that evoke natural phenomena like the aurora borealis",
+    image: "/images/aurora-gradients-mesh-gradients.png",
+    prompt:
+      "Design a hero section for a creative agency website featuring a dynamic, multi-point mesh gradient background. The gradient should use soft, harmonious, and slightly desaturated colors (e.g., muted purples, teals, and soft oranges) that blend seamlessly, creating a gentle, luminous, and organic 'aurora' effect, avoiding sharp color stops.",
+    referenceUrl: "https://www.framer.com/blog/posts/mesh-gradients/",
+  },
+  {
+    id: "accessibility-first",
+    name: "Accessibility-First Design",
+    category: "Design Systems",
+    tagline:
+      "Design systems built with inclusive principles, ensuring all components meet high accessibility standards",
+    image: "/images/accessibility-first-design-systems.png",
+    prompt:
+      "Develop a UI kit for a robust e-commerce platform, adhering strictly to an accessibility-first design system. Each component (buttons, forms, navigation, modals) must include clear focus states, high contrast ratios, semantic HTML, ARIA attributes where necessary, and keyboard navigability. Ensure all text inputs have visible labels and error messages are clearly associated. The overall aesthetic should be clean and functional, prioritizing usability for diverse user needs.",
+    referenceUrl: "https://www.uxpin.com/studio/blog/design-system-accessibility/",
+  },
+  {
+    id: "headless-components",
+    name: "Headless Component Systems",
+    category: "Design Systems",
+    tagline:
+      "Unstyled, accessible UI components that provide logic and behavior while leaving styling to the developer",
+    image: "/images/headless-component-systems.png",
+    prompt:
+      "A minimalist, highly accessible settings modal UI utilizing a headless component structure, styled with a clean monochrome aesthetic, precise typography, and high-contrast focus rings.",
+    referenceUrl: "https://ui.shadcn.com/",
+  },
 ];

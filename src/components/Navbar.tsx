@@ -1,59 +1,32 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { useTheme, type Theme } from "./ThemeProvider";
+import { styles } from "@/data/styles";
+import { themeLabels, themeIds } from "@/data/themes";
 
-type NavItem = {
-  label: string;
-  items: { id: Theme | string; name: string; isTheme: boolean }[];
-};
+type NavEntry = { id: string; name: string; isTheme: boolean };
+type NavGroup = { label: string; items: NavEntry[] };
 
-const nav: NavItem[] = [
-  {
-    label: "Design Systems",
-    items: [
-      { id: "m3-expressive", name: "Material 3 Expressive", isTheme: true },
-      { id: "liquid-glass", name: "Liquid Glass", isTheme: true },
-      { id: "fluent-2", name: "Fluent 2", isTheme: true },
-    ],
-  },
-  {
-    label: "Visual Paradigms",
-    items: [
-      { id: "glassmorphism", name: "Glassmorphism", isTheme: true },
-      { id: "neumorphism", name: "Neumorphism", isTheme: true },
-      { id: "neubrutalism", name: "Neubrutalism", isTheme: true },
-      { id: "bento-grid", name: "Bento Grid", isTheme: true },
-    ],
-  },
-  {
-    label: "Modern CSS",
-    items: [
-      { id: "container-queries", name: "Container Queries", isTheme: false },
-      { id: "scroll-driven-animations", name: "Scroll-Driven Animations", isTheme: false },
-      { id: "view-transitions", name: "View Transitions", isTheme: false },
-      { id: "css-nesting", name: "CSS Nesting", isTheme: false },
-      { id: "has-selector", name: ":has() Selector", isTheme: false },
-    ],
-  },
-];
-
-const themeLabels: Record<string, string> = {
-  "m3-expressive": "Material 3",
-  "liquid-glass": "Liquid Glass",
-  "fluent-2": "Fluent 2",
-  glassmorphism: "Glassmorphism",
-  neumorphism: "Neumorphism",
-  neubrutalism: "Neubrutalism",
-  "bento-grid": "Bento Grid",
-};
+/** Derive nav groups from styles data so they stay in sync automatically. */
+const categories = ["Design Systems", "Visual Paradigms", "Modern CSS"] as const;
+const nav: NavGroup[] = categories.map((cat) => ({
+  label: cat,
+  items: styles
+    .filter((s) => s.category === cat)
+    .map((s) => ({
+      id: s.id,
+      name: s.name,
+      isTheme: themeIds.has(s.id),
+    })),
+}));
 
 function Dropdown({
   item,
   isOpen,
   onToggle,
 }: {
-  item: NavItem;
+  item: NavGroup;
   isOpen: boolean;
   onToggle: () => void;
 }) {
@@ -70,15 +43,23 @@ function Dropdown({
     return () => document.removeEventListener("mousedown", handleClick);
   }, [isOpen, onToggle]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === "Escape") onToggle();
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [isOpen, onToggle]);
+
   const hasActiveTheme = item.items.some(
     (i) => i.isTheme && i.id === theme,
   );
 
-  function handleSelect(entry: (typeof item.items)[0]) {
+  function handleSelect(entry: NavEntry) {
     if (entry.isTheme) {
       setTheme(entry.id as Theme);
     } else {
-      // Scroll to the card
       const el = document.getElementById(`card-${entry.id}`);
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
@@ -90,6 +71,8 @@ function Dropdown({
       <button
         onClick={onToggle}
         className={`nav-dropdown-trigger ${hasActiveTheme ? "active" : ""}`}
+        aria-expanded={isOpen}
+        aria-haspopup="menu"
       >
         <span>{item.label}</span>
         <svg
@@ -110,12 +93,13 @@ function Dropdown({
       </button>
 
       {isOpen && (
-        <div className="nav-dropdown">
+        <div className="nav-dropdown" role="menu">
           {item.items.map((entry) => (
             <button
               key={entry.id}
               onClick={() => handleSelect(entry)}
-              className={`nav-dropdown-item ${entry.isTheme && entry.id === theme ? "active" : ""}`}
+              role="menuitem"
+              className={`nav-dropdown-item ${entry.isTheme && entry.id === theme ? "active" : ""} ${!entry.isTheme ? "scroll-item" : ""}`}
             >
               <span>{entry.name}</span>
               {entry.isTheme && entry.id === theme && (
@@ -127,6 +111,11 @@ function Dropdown({
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
+                </svg>
+              )}
+              {!entry.isTheme && (
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.4">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               )}
             </button>
@@ -148,7 +137,6 @@ function ModeToggle() {
       title={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {mode === "dark" ? (
-        /* Sun icon */
         <svg
           width="18"
           height="18"
@@ -171,7 +159,6 @@ function ModeToggle() {
           <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
         </svg>
       ) : (
-        /* Moon icon */
         <svg
           width="18"
           height="18"
@@ -193,10 +180,18 @@ function ModeToggle() {
 export default function Navbar() {
   const { theme, setTheme } = useTheme();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  function toggle(i: number) {
-    setOpenIndex(openIndex === i ? null : i);
-  }
+  const toggle = useCallback(
+    (i: number) => setOpenIndex((prev) => (prev === i ? null : i)),
+    [],
+  );
+
+  // Close mobile menu on theme change
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenIndex(null);
+  }, [theme]);
 
   return (
     <nav className="site-nav">
@@ -210,8 +205,20 @@ export default function Navbar() {
           )}
         </div>
 
+        {/* Hamburger toggle (mobile) */}
+        <button
+          className="nav-hamburger"
+          onClick={() => setMobileOpen((p) => !p)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+        >
+          <span className={`hamburger-line ${mobileOpen ? "open" : ""}`} />
+          <span className={`hamburger-line ${mobileOpen ? "open" : ""}`} />
+          <span className={`hamburger-line ${mobileOpen ? "open" : ""}`} />
+        </button>
+
         {/* Dropdowns */}
-        <div className="nav-links">
+        <div className={`nav-links ${mobileOpen ? "mobile-open" : ""}`}>
           {nav.map((item, i) => (
             <Dropdown
               key={item.label}

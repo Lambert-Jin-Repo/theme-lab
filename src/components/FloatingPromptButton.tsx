@@ -3,17 +3,8 @@
 import { useState } from "react";
 import { useTheme } from "./ThemeProvider";
 import { styles } from "@/data/styles";
+import { themeLabels } from "@/data/themes";
 import PromptModal from "./PromptModal";
-
-const themeLabels: Record<string, string> = {
-  glassmorphism: "Glassmorphism",
-  neumorphism: "Neumorphism",
-  neubrutalism: "Neubrutalism",
-  "m3-expressive": "Material 3",
-  "liquid-glass": "Liquid Glass",
-  "fluent-2": "Fluent 2",
-  "bento-grid": "Bento Grid",
-};
 
 export default function FloatingPromptButton() {
   const { theme } = useTheme();

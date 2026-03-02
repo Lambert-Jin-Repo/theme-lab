@@ -9,9 +9,9 @@ import type { DesignStyle } from "@/data/styles";
 // ── Load environment variables ───────────────────────────────────────────
 dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
 
-const MINIMAX_API_KEY = process.env.MINIMAX_API_KEY;
-if (!MINIMAX_API_KEY) {
-  console.error("Error: MINIMAX_API_KEY not found in .env.local");
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+if (!GEMINI_API_KEY) {
+  console.error("Error: GEMINI_API_KEY not found in .env.local");
   process.exit(1);
 }
 
@@ -41,7 +41,13 @@ function formatStyle(style: DesignStyle, index: number): string {
 }
 
 function styleToTypescript(style: DesignStyle): string {
-  const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  const esc = (s: string) =>
+    s
+      .replace(/\\/g, "\\\\")
+      .replace(/"/g, '\\"')
+      .replace(/\n/g, "\\n")
+      .replace(/\r/g, "\\r")
+      .replace(/\t/g, "\\t");
   return [
     "  {",
     `    id: "${esc(style.id)}",`,
@@ -60,7 +66,7 @@ function styleToTypescript(style: DesignStyle): string {
 async function captureScreenshot(
   url: string,
   outputPath: string,
-): Promise<void> {
+): Promise<boolean> {
   // Dynamic import to avoid issues if puppeteer is not installed
   const puppeteer = await import("puppeteer");
   const browser = await puppeteer.launch({
@@ -78,6 +84,7 @@ async function captureScreenshot(
     }
     await page.screenshot({ path: outputPath, type: "png" });
     console.log(`     Screenshot saved: ${outputPath}`);
+    return true;
   } finally {
     await browser.close();
   }
@@ -106,13 +113,14 @@ function appendStyleToFile(
 
 async function main() {
   console.log("=== Design Style Auto-Discovery ===\n");
-  console.log("Querying MiniMax AI for trending frontend design styles...\n");
+  console.log("Querying Gemini AI for trending frontend design styles...\n");
 
   const existingIds = styles.map((s) => s.id);
+  const existingNames = styles.map((s) => s.name);
 
   let discovered: DesignStyle[];
   try {
-    discovered = await discoverNewStyles(existingIds, MINIMAX_API_KEY!);
+    discovered = await discoverNewStyles(existingIds, GEMINI_API_KEY!, existingNames);
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error);
     console.error(`Discovery failed: ${msg}`);
@@ -157,15 +165,20 @@ async function main() {
   for (const style of confirmed) {
     console.log(`  Processing: ${style.name}`);
 
-    // Capture screenshot
+    // Capture screenshot — skip entry if screenshot fails
     const screenshotPath = path.join(imagesDir, `${style.id}.png`);
+    let screenshotOk = false;
     try {
-      await captureScreenshot(style.referenceUrl, screenshotPath);
+      screenshotOk = await captureScreenshot(style.referenceUrl, screenshotPath);
     } catch (error) {
       const msg = error instanceof Error ? error.message : String(error);
       console.warn(
-        `     Warning: Screenshot failed (${msg}). Continuing without screenshot.`,
+        `     Warning: Screenshot failed (${msg}). Skipping this style to avoid broken images.\n`,
       );
+    }
+
+    if (!screenshotOk) {
+      continue;
     }
 
     // Append to styles.ts
@@ -181,7 +194,7 @@ async function main() {
   // Summary
   console.log("=== Summary ===");
   console.log(
-    `  Added ${confirmed.length} new style(s) to src/data/styles.ts:`,
+    `  Added style(s) to src/data/styles.ts:`,
   );
   for (const style of confirmed) {
     console.log(`    - ${style.name} (${style.id})`);

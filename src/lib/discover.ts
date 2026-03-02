@@ -1,7 +1,7 @@
 import type { DesignStyle } from "@/data/styles";
 
-const MINIMAX_ENDPOINT =
-  "https://api.minimax.io/v1/text/chatcompletion_v2";
+const GEMINI_ENDPOINT =
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent";
 
 const SYSTEM_PROMPT = `You are a frontend design expert who stays on top of the latest UI/UX trends, design systems, CSS features, and visual paradigms used in modern web development. You provide accurate, well-researched information about design styles and always return valid JSON when asked.`;
 
@@ -17,12 +17,19 @@ const USER_PROMPT = `List 5 trending or newly emerging frontend design styles, p
 ]
 Return ONLY the JSON array, no additional text.`;
 
-type MiniMaxResponse = {
-  choices: Array<{
-    message: {
-      content: string;
+type GeminiResponse = {
+  candidates?: Array<{
+    content: {
+      parts: Array<{
+        text: string;
+      }>;
     };
   }>;
+  error?: {
+    code: number;
+    message: string;
+    status: string;
+  };
 };
 
 type RawStyleCandidate = {
@@ -55,19 +62,16 @@ function nameToId(name: string): string {
  * Extract a JSON array from a string that may contain markdown code blocks.
  */
 function extractJson(raw: string): string {
-  // Try to extract from markdown code block first
-  const codeBlockMatch = raw.match(/```(?:json)?\s*\n?([\s\S]*?)\n?```/);
-  if (codeBlockMatch) {
-    return codeBlockMatch[1].trim();
-  }
+  // Strip markdown code fences first
+  let cleaned = raw.replace(/```json\s*/g, "").replace(/```\s*/g, "");
 
-  // Try to find a JSON array directly
-  const arrayMatch = raw.match(/\[[\s\S]*\]/);
+  // Find the JSON array
+  const arrayMatch = cleaned.match(/\[[\s\S]*\]/);
   if (arrayMatch) {
     return arrayMatch[0];
   }
 
-  return raw.trim();
+  return cleaned.trim();
 }
 
 /**
@@ -91,76 +95,97 @@ function isValidCandidate(obj: unknown): obj is RawStyleCandidate {
 }
 
 /**
- * Discover new frontend design styles using the MiniMax AI API.
+ * Normalize a name to keywords for fuzzy dedup (e.g., "CSS Container Queries" → "container queries").
+ */
+function normalizeKeywords(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/\bcss\b/g, "")
+    .replace(/\bapi\b/g, "")
+    .replace(/[^a-z0-9\s]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Discover new frontend design styles using the Google Gemini API.
  *
  * @param existingIds - Array of existing style IDs to deduplicate against
- * @param apiKey - MiniMax API key
+ * @param existingNames - Array of existing style names for semantic dedup
+ * @param apiKey - Gemini API key
  * @returns Array of new DesignStyle entries (without screenshots)
  */
 export async function discoverNewStyles(
   existingIds: string[],
   apiKey: string,
+  existingNames: string[] = [],
 ): Promise<DesignStyle[]> {
   if (!apiKey) {
-    throw new Error("MiniMax API key is required");
+    throw new Error("Gemini API key is required");
   }
 
   const existingIdSet = new Set(existingIds);
+  const existingKeywords = new Set(existingNames.map(normalizeKeywords));
 
-  // Call MiniMax API
-  const response = await fetch(MINIMAX_ENDPOINT, {
+  // Call Gemini API
+  const response = await fetch(`${GEMINI_ENDPOINT}?key=${apiKey}`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "M2-her",
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: USER_PROMPT },
+      systemInstruction: {
+        parts: [{ text: SYSTEM_PROMPT }],
+      },
+      contents: [
+        {
+          role: "user",
+          parts: [{ text: USER_PROMPT }],
+        },
       ],
-      max_completion_tokens: 2048,
-      temperature: 0.7,
+      generationConfig: {
+        temperature: 0.7,
+        maxOutputTokens: 8192,
+        responseMimeType: "application/json",
+      },
     }),
   });
 
   if (!response.ok) {
     const errorText = await response.text().catch(() => "Unknown error");
     throw new Error(
-      `MiniMax API returned ${response.status}: ${errorText}`,
+      `Gemini API returned ${response.status}: ${errorText}`,
     );
   }
 
-  const data = (await response.json()) as MiniMaxResponse & {
-    base_resp?: { status_code: number; status_msg: string };
-  };
+  const data = (await response.json()) as GeminiResponse;
 
-  // Check for MiniMax-specific error codes (e.g., insufficient balance)
-  if (data.base_resp && data.base_resp.status_code !== 0) {
+  // Check for Gemini-specific errors
+  if (data.error) {
     throw new Error(
-      `MiniMax API error (${data.base_resp.status_code}): ${data.base_resp.status_msg}`,
+      `Gemini API error (${data.error.code}): ${data.error.message}`,
     );
   }
 
-  const rawContent = data?.choices?.[0]?.message?.content;
+  const rawContent = data?.candidates?.[0]?.content?.parts?.[0]?.text;
   if (!rawContent) {
-    throw new Error("MiniMax API returned an empty response");
+    throw new Error("Gemini API returned an empty response");
   }
 
-  // Parse JSON from response (handle markdown code blocks)
+  // Parse JSON from response
   const jsonString = extractJson(rawContent);
   let candidates: unknown[];
   try {
     candidates = JSON.parse(jsonString) as unknown[];
-  } catch {
+  } catch (parseError) {
+    const errMsg = parseError instanceof Error ? parseError.message : String(parseError);
     throw new Error(
-      `Failed to parse MiniMax response as JSON: ${jsonString.slice(0, 200)}...`,
+      `Failed to parse Gemini response as JSON (${errMsg}): ${jsonString.slice(0, 300)}...`,
     );
   }
 
   if (!Array.isArray(candidates)) {
-    throw new Error("MiniMax response is not a JSON array");
+    throw new Error("Gemini response is not a JSON array");
   }
 
   // Validate, transform, and deduplicate
@@ -172,12 +197,14 @@ export async function discoverNewStyles(
     }
 
     const id = nameToId(candidate.name);
-    if (!id || existingIdSet.has(id)) {
+    const keywords = normalizeKeywords(candidate.name);
+    if (!id || existingIdSet.has(id) || existingKeywords.has(keywords)) {
       continue;
     }
 
-    // Prevent duplicates within the same batch
+    // Prevent duplicates within the same batch (both ID and keyword level)
     existingIdSet.add(id);
+    existingKeywords.add(keywords);
 
     newStyles.push({
       id,
