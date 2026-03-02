@@ -1,4 +1,5 @@
 import type { DesignStyle } from "@/data/styles";
+import { CATEGORIES, type Category } from "@/data/categories";
 
 const GEMINI_ENDPOINT =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent";
@@ -34,17 +35,13 @@ type GeminiResponse = {
 
 type RawStyleCandidate = {
   name: string;
-  category: "Design Systems" | "Visual Paradigms" | "Modern CSS";
+  category: Category;
   tagline: string;
   prompt: string;
   referenceUrl: string;
 };
 
-const VALID_CATEGORIES = new Set([
-  "Design Systems",
-  "Visual Paradigms",
-  "Modern CSS",
-]);
+const VALID_CATEGORIES = new Set<string>(CATEGORIES);
 
 /**
  * Convert a style name to a URL-friendly ID (lowercase, hyphenated).
