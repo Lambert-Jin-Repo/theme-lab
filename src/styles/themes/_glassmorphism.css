@@ -1,0 +1,98 @@
+/* ================================================================
+   THEME: GLASSMORPHISM
+   ================================================================ */
+
+[data-theme="glassmorphism"] {
+  --bg: #0f0c29;
+  --bg-elevated: rgba(255,255,255,0.08);
+  --surface: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --border-subtle: rgba(255,255,255,0.06);
+  --text: #ffffff;
+  --text-muted: rgba(255,255,255,0.5);
+  --text-secondary: rgba(255,255,255,0.75);
+  --accent: #a78bfa;
+  --accent-hover: #8b5cf6;
+  --accent-text: #ffffff;
+  --card-bg: rgba(255,255,255,0.08);
+  --card-border: 1px solid rgba(255,255,255,0.15);
+  --card-shadow: 0 8px 32px rgba(31,38,135,0.25);
+  --card-hover-shadow: 0 16px 48px rgba(31,38,135,0.4);
+  --card-radius: 20px;
+  --card-backdrop: blur(20px) saturate(1.4);
+}
+
+[data-theme="glassmorphism"] .page-wrapper {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.4) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(236, 72, 153, 0.25) 0%, transparent 50%),
+    #0f0c29;
+}
+
+[data-theme="glassmorphism"] .site-nav {
+  background: rgba(15, 12, 41, 0.5);
+  border-bottom-color: rgba(255,255,255,0.08);
+}
+
+[data-theme="glassmorphism"] .nav-dropdown {
+  background: rgba(30, 25, 60, 0.95);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-color: rgba(255,255,255,0.15);
+}
+[data-theme="glassmorphism"] .nav-dropdown-item { color: rgba(255,255,255,0.8); }
+[data-theme="glassmorphism"] .nav-dropdown-item:hover { color: #ffffff; background: rgba(167, 139, 250, 0.25); }
+[data-theme="glassmorphism"] .nav-dropdown-item.active { color: #a78bfa; background: rgba(167, 139, 250, 0.15); }
+
+[data-theme="glassmorphism"][data-mode="light"] .nav-dropdown {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-color: rgba(0,0,0,0.1);
+}
+[data-theme="glassmorphism"][data-mode="light"] .nav-dropdown-item { color: #4a4a6a; }
+[data-theme="glassmorphism"][data-mode="light"] .nav-dropdown-item:hover { color: #1a1a2e; background: rgba(124, 58, 237, 0.1); }
+[data-theme="glassmorphism"][data-mode="light"] .nav-dropdown-item.active { color: #7c3aed; background: rgba(124, 58, 237, 0.08); }
+
+[data-theme="glassmorphism"] .section-heading::before {
+  background: linear-gradient(180deg, #a78bfa, #ec4899);
+}
+
+/* ── Glassmorphism Light Mode ────────────────────────────────── */
+
+[data-theme="glassmorphism"][data-mode="light"] {
+  --bg: #eee8f5;
+  --bg-elevated: rgba(255,255,255,0.55);
+  --surface: rgba(255,255,255,0.35);
+  --border: rgba(0,0,0,0.08);
+  --border-subtle: rgba(0,0,0,0.04);
+  --text: #1a1a2e;
+  --text-muted: rgba(26,26,46,0.5);
+  --text-secondary: rgba(26,26,46,0.7);
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-text: #ffffff;
+  --card-bg: rgba(255,255,255,0.45);
+  --card-border: 1px solid rgba(255,255,255,0.6);
+  --card-shadow: 0 8px 32px rgba(100,50,200,0.1);
+  --card-hover-shadow: 0 16px 48px rgba(100,50,200,0.18);
+  --card-backdrop: blur(20px) saturate(1.4);
+}
+
+[data-theme="glassmorphism"][data-mode="light"] .page-wrapper {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(167, 139, 250, 0.3) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+    #eee8f5;
+}
+
+[data-theme="glassmorphism"][data-mode="light"] .site-nav {
+  background: rgba(238, 232, 245, 0.5);
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="glassmorphism"][data-mode="light"] .section-heading::before {
+  background: linear-gradient(180deg, #7c3aed, #ec4899);
+}

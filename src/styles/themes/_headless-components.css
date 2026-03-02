@@ -1,0 +1,226 @@
+/* ================================================================
+   THEME: HEADLESS COMPONENT SYSTEMS
+   ================================================================ */
+
+[data-theme="headless-components"] {
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --surface: #fafafa;
+  --border: #e4e4e7;
+  --border-subtle: #f4f4f5;
+  --text: #09090b;
+  --text-muted: #71717a;
+  --text-secondary: #3f3f46;
+  --accent: #18181b;
+  --accent-hover: #27272a;
+  --accent-text: #fafafa;
+  --card-bg: #ffffff;
+  --card-border: 1px solid #e4e4e7;
+  --card-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  --card-hover-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  --card-radius: 8px;
+  --card-backdrop: none;
+}
+
+[data-theme="headless-components"] .page-wrapper {
+  background: #ffffff;
+}
+
+[data-theme="headless-components"] .site-nav {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: #e4e4e7;
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="headless-components"] .section-heading {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[data-theme="headless-components"] .section-heading::before {
+  width: 2px;
+  height: 1rem;
+  border-radius: 1px;
+  background: #18181b;
+}
+
+[data-theme="headless-components"] .nav-dropdown {
+  background: #ffffff;
+  border-color: #e4e4e7;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+}
+
+[data-theme="headless-components"] .nav-dropdown-item {
+  color: #3f3f46;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+  border-radius: 6px;
+}
+
+[data-theme="headless-components"] .nav-dropdown-item:hover {
+  color: #09090b;
+  background: #f4f4f5;
+}
+
+[data-theme="headless-components"] .nav-dropdown-item.active {
+  color: #09090b;
+  font-weight: 600;
+  background: #f4f4f5;
+}
+
+[data-theme="headless-components"] .style-card {
+  border: 1px solid #e4e4e7;
+}
+
+[data-theme="headless-components"] .style-card:hover {
+  border-color: #a1a1aa;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+[data-theme="headless-components"] .style-card.is-active-theme {
+  border-color: #18181b;
+  box-shadow: 0 0 0 1px #18181b;
+}
+
+[data-theme="headless-components"] .card-tagline {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+[data-theme="headless-components"] .btn-prompt {
+  border-radius: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: #18181b;
+  color: #fafafa;
+  border: none;
+}
+
+[data-theme="headless-components"] .btn-prompt:hover {
+  background: #27272a;
+}
+
+[data-theme="headless-components"] .btn-copy {
+  border-radius: 6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  background: #18181b;
+  color: #fafafa;
+}
+
+[data-theme="headless-components"] .btn-copy:hover {
+  background: #27272a;
+}
+
+[data-theme="headless-components"] .nav-theme-badge {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.6875rem;
+  background: #18181b;
+  color: #fafafa;
+  border-radius: 4px;
+}
+
+[data-theme="headless-components"] .modal-card {
+  border-radius: 12px;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+}
+
+[data-theme="headless-components"] .modal-pre {
+  border-radius: 8px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
+  font-size: 0.8125rem;
+  color: #3f3f46;
+}
+
+[data-theme="headless-components"] .fab-prompt {
+  border-radius: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+[data-theme="headless-components"] :focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 2px;
+}
+
+/* ── Headless Components Dark Mode ─────────────────────────────── */
+
+[data-theme="headless-components"][data-mode="dark"] {
+  --bg: #09090b;
+  --bg-elevated: #111113;
+  --surface: #18181b;
+  --border: #27272a;
+  --border-subtle: #1c1c1f;
+  --text: #fafafa;
+  --text-muted: #71717a;
+  --text-secondary: #a1a1aa;
+  --accent: #fafafa;
+  --accent-hover: #d4d4d8;
+  --accent-text: #09090b;
+  --card-bg: #111113;
+  --card-border: 1px solid #27272a;
+  --card-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  --card-hover-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+[data-theme="headless-components"][data-mode="dark"] .page-wrapper { background: #09090b; }
+
+[data-theme="headless-components"][data-mode="dark"] .site-nav {
+  background: rgba(9, 9, 11, 0.9);
+  border-bottom-color: #27272a;
+  backdrop-filter: blur(12px);
+}
+
+[data-theme="headless-components"][data-mode="dark"] .nav-dropdown {
+  background: #111113;
+  border-color: #27272a;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+[data-theme="headless-components"][data-mode="dark"] .nav-dropdown-item { color: #a1a1aa; }
+[data-theme="headless-components"][data-mode="dark"] .nav-dropdown-item:hover { color: #fafafa; background: rgba(250,250,250,0.06); }
+[data-theme="headless-components"][data-mode="dark"] .nav-dropdown-item.active { color: #fafafa; }
+
+[data-theme="headless-components"][data-mode="dark"] .section-heading::before { background: #fafafa; }
+
+[data-theme="headless-components"][data-mode="dark"] .modal-card {
+  background: #111113;
+  border-color: #27272a;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+}
+
+[data-theme="headless-components"][data-mode="dark"] .modal-pre {
+  background: #09090b;
+  border-color: #27272a;
+  color: #a1a1aa;
+}
+
+[data-theme="headless-components"][data-mode="dark"] .style-card { border-color: #27272a; }
+[data-theme="headless-components"][data-mode="dark"] .style-card:hover { border-color: #3f3f46; }
+
+[data-theme="headless-components"][data-mode="dark"] .btn-prompt {
+  background: #fafafa;
+  color: #09090b;
+}
+
+[data-theme="headless-components"][data-mode="dark"] .btn-prompt:hover { background: #d4d4d8; }
+
+[data-theme="headless-components"][data-mode="dark"] .btn-copy {
+  background: #fafafa;
+  color: #09090b;
+}
+
+[data-theme="headless-components"][data-mode="dark"] .btn-copy:hover { background: #d4d4d8; }
+
+[data-theme="headless-components"][data-mode="dark"] .nav-theme-badge {
+  background: #fafafa;
+  color: #09090b;
+}

@@ -3,14 +3,15 @@
 import { useState } from "react";
 import { useTheme } from "./ThemeProvider";
 import { styles } from "@/data/styles";
-import { themeLabels } from "@/data/themes";
+import { themeLabels, DEFAULT_THEME } from "@/data/theme-registry";
 import PromptModal from "./PromptModal";
+import { SparkleIcon } from "./icons";
 
 export default function FloatingPromptButton() {
   const { theme } = useTheme();
   const [showPrompt, setShowPrompt] = useState(false);
 
-  if (theme === "default") return null;
+  if (theme === DEFAULT_THEME) return null;
 
   const activeStyle = styles.find((s) => s.id === theme);
   if (!activeStyle) return null;
@@ -22,19 +23,7 @@ export default function FloatingPromptButton() {
         onClick={() => setShowPrompt(true)}
         aria-label={`Get prompt for ${themeLabels[theme] ?? theme}`}
       >
-        {/* Sparkle icon */}
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
-        </svg>
+        <SparkleIcon />
         <span>Get {themeLabels[theme] ?? theme} Prompt</span>
       </button>
 

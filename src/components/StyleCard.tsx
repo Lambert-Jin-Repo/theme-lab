@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { DesignStyle } from "@/data/styles";
-import { useTheme, type Theme } from "./ThemeProvider";
-import { themeIds } from "@/data/themes";
+import { useTheme } from "./ThemeProvider";
+import { themeIds } from "@/data/theme-registry";
+import { cardElementId, isTheme } from "@/lib/utils";
 import PromptModal from "./PromptModal";
 
 export default function StyleCard({ style }: { style: DesignStyle }) {
@@ -12,25 +13,25 @@ export default function StyleCard({ style }: { style: DesignStyle }) {
   const { theme, setTheme } = useTheme();
 
   const isActive = theme === style.id;
-  const canSwitch = themeIds.has(style.id);
+  const canSwitch = isTheme(style.id) && themeIds.has(style.id);
 
   function handleCardClick(e: React.MouseEvent) {
     if (!canSwitch) return;
     // Don't switch if clicking a button or link
     const target = e.target as HTMLElement;
     if (target.closest("button") || target.closest("a")) return;
-    setTheme(style.id as Theme);
+    if (isTheme(style.id)) setTheme(style.id);
   }
 
   return (
     <>
       <div
-        id={`card-${style.id}`}
+        id={cardElementId(style.id)}
         className={`style-card ${isActive ? "is-active-theme" : ""} ${canSwitch ? "style-card-clickable" : ""}`}
         onClick={handleCardClick}
         role={canSwitch ? "button" : undefined}
         tabIndex={canSwitch ? 0 : undefined}
-        onKeyDown={canSwitch ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTheme(style.id as Theme); } } : undefined}
+        onKeyDown={canSwitch ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (isTheme(style.id)) setTheme(style.id); } } : undefined}
       >
         <div className="card-image">
           <Image

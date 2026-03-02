@@ -1,7 +1,9 @@
+import type { Category } from "./categories";
+
 export type DesignStyle = {
   id: string;
   name: string;
-  category: "Design Systems" | "Visual Paradigms" | "Modern CSS";
+  category: Category;
   tagline: string;
   image: string;
   prompt: string;

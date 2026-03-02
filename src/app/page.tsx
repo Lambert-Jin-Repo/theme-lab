@@ -1,13 +1,8 @@
 import { styles } from "@/data/styles";
+import { CATEGORIES } from "@/data/categories";
 import StyleCard from "@/components/StyleCard";
 import Navbar from "@/components/Navbar";
 import FloatingPromptButton from "@/components/FloatingPromptButton";
-
-const categories = [
-  "Design Systems",
-  "Visual Paradigms",
-  "Modern CSS",
-] as const;
 
 export default function Home() {
   return (
@@ -27,7 +22,7 @@ export default function Home() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        {categories.map((category) => {
+        {CATEGORIES.map((category) => {
           const items = styles.filter((s) => s.category === category);
           return (
             <section key={category} className="mt-14 first:mt-0">
